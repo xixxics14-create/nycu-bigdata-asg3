@@ -1,0 +1,6 @@
+model,qwk_mean,qwk_std,qwk_pooled,fit_secs
+"CA-EBM (intrinsic, MAIN)",0.4188,0.0198,0.4189,68.0
+lgb_huber (seed 0),0.4231,0.0194,0.4232,9.9
+xgb_reg (seed 0),0.4223,0.0188,0.4224,9.4
+alc_te (seed 0),0.4201,0.0192,0.4202,1.8
+"NNLS ensemble, 3 seed(s) (post-hoc SHAP)",0.4218,0.019,0.4219,

@@ -1,0 +1,5 @@
+rule,n,mean_quality
+-inf <= alcohol < 9.97,8108,5.381
+9.97 <= alcohol < 10.95,3647,5.745
+10.95 <= alcohol < 11.95,2499,6.167
+11.95 <= alcohol < inf,746,6.45

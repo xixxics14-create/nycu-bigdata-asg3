@@ -1,0 +1,23 @@
+term,concept,importance
+alcohol,alcohol_body,0.28305
+total_sulfur_dioxide,preservatives,0.03835
+free_sulfur_dioxide,preservatives,0.03238
+sulphates,preservatives,0.02358
+fixed_acidity,acidity,0.01507
+chlorides,sweet_salt,0.01455
+citric_acid,acidity,0.01423
+volatile_acidity,acidity,0.01092
+density,alcohol_body,0.01082
+ph,acidity,0.00828
+residual_sugar,sweet_salt,0.00413
+fixed_acidity & ph,acidity,0.00258
+citric_acid & ph,acidity,0.00253
+fixed_acidity & volatile_acidity,acidity,0.00195
+residual_sugar & chlorides,sweet_salt,0.00189
+fixed_acidity & citric_acid,acidity,0.00182
+total_sulfur_dioxide & sulphates,preservatives,0.00163
+volatile_acidity & ph,acidity,0.00162
+alcohol & density,alcohol_body,0.0015
+volatile_acidity & citric_acid,acidity,0.00141
+free_sulfur_dioxide & sulphates,preservatives,0.00096
+free_sulfur_dioxide & total_sulfur_dioxide,preservatives,0.00089

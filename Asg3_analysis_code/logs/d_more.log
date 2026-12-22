@@ -1,0 +1,22 @@
+other learner families, all 11 raw features, cross-fitted cut-points (reference: LightGBM-Huber 0.4231, band rule 0.4199)
+  kNN, k=300 (standardised)                                          0.3889  vs LightGBM -0.0342 (0.0042)  vs band rule -0.0310 (0.0050)  [39s]
+  MLP 32-16, early stopping (standardised)                           0.3840  vs LightGBM -0.0391 (0.0082)  vs band rule -0.0359 (0.0084)  [50s]
+  HistGradientBoosting, 8 leaves, 200 iters, lr 0.03                 0.4193  vs LightGBM -0.0037 (0.0017)  vs band rule -0.0005 (0.0026)  [54s]
+  ExtraTrees, min_leaf 100                                           0.4136  vs LightGBM -0.0095 (0.0037)  vs band rule -0.0062 (0.0027)  [64s]
+
+stacking on out-of-fold columns
+  LightGBM + P(>=7) + P(<=5)  (linear stack)                         0.4198  vs LightGBM -0.0032 (0.0011)  vs band rule -0.0000 (0.0023)  [72s]
+  LightGBM + band mean + P(>=7) + P(<=5) + kNN + MLP (linear stack)  0.4223  vs LightGBM -0.0007 (0.0015)  vs band rule +0.0025 (0.0016)  [74s]
+  LightGBM + kNN + MLP + HGB + ExtraTrees (NNLS, as in the notebook) 0.4215  vs LightGBM -0.0016 (0.0013)  vs band rule +0.0016 (0.0021)  [77s]
+
+using test.csv features (allowed file): self-training with pseudo-labels
+  LightGBM self-training on train + pseudo-labelled test             0.4220  vs LightGBM -0.0010 (0.0009)  vs band rule +0.0022 (0.0022)  [86s]
+
+within-band check: out-of-fold R^2 of quality from the other 10 features, model fitted inside the band only
+  band 9: n= 8105  R^2 = -0.0000
+  band 10: n= 3647  R^2 = -0.0131
+  band 11: n= 2499  R^2 = -0.0082
+  band 12: n=  703  R^2 = +0.0183
+
+row-order check: correlation of the band-residual with the next row's (id+1): 0.0069 ; with id+2: -0.0073  (se about 0.0082)
+done 88s

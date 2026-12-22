@@ -1,0 +1,5 @@
+ratio_feature,numerator,denominator,spearman_with_numerator,spearman_with_quality,numerator_spearman_with_quality
+alcohol_density,alcohol,density,0.9976,0.3894,0.391
+so2_ratio,total_sulfur_dioxide,free_sulfur_dioxide,0.2429,-0.1033,-0.0916
+acidity_ratio,fixed_acidity,volatile_acidity,0.6757,0.0054,0.0013
+alcohol_sugar,alcohol,residual_sugar,0.3879,0.1636,0.391

@@ -1,0 +1,188 @@
+[eda] {'adversarial_auc': 0.4974, 'class_counts': {3: 87, 4: 459, 5: 6307, 6: 6059, 7: 1884, 8: 204}} 2s
+[cv] ca_ebm: 68s  additivity residual 4.44e-15
+[cv] lgb_huber: 10s
+[cv] xgb_reg: 9s
+[cv] alc_te: 2s
+| model | qwk_mean | qwk_std | qwk_pooled | fit_secs |
+|---|---|---|---|---|
+| CA-EBM (intrinsic, MAIN) | 0.4188 | 0.0198 | 0.4189 | 68.0 |
+| lgb_huber (seed 0) | 0.4231 | 0.0194 | 0.4232 | 9.9 |
+| xgb_reg (seed 0) | 0.4223 | 0.0188 | 0.4224 | 9.4 |
+| alc_te (seed 0) | 0.4201 | 0.0192 | 0.4202 | 1.8 |
+| NNLS ensemble, 3 seed(s) (post-hoc SHAP) | 0.4218 | 0.019 | 0.4219 |  |
+
+[decision] {'rule': 'submit CA-EBM unless ensemble - CA-EBM > 2 SE (paired folds, Nadeau-Bengio correction)', 'ensemble_minus_cebm': 0.0031, 'se': 0.002, 'final': 'concept_ebm'} | pred dist: {5: 5348, 6: 2508, 7: 1732, 8: 412}
+[abl] S0: 0.0
+[abl] S1: 0.2814
+[abl] S2: 0.4063
+[abl] O1: 0.3754
+[abl] O2: 0.4208
+[abl] O3: 0.4197
+[abl] R1: 0.3951
+[abl] R2: 0.422
+[abl] R3: 0.4231
+[abl] F1: 0.4196
+[abl] F2: 0.4103
+[abl] F3: 0.4203
+[abl] F4: 0.4207
+[abl] M1: 0.4184
+[abl] M2: 0.4194
+[abl] M3: 0.4188
+[abl] C1: 0.0648
+[abl] C2: 0.4181
+[abl] C3: 0.4166
+[abl] C4: 0.4188
+[abl] T1: 0.321
+[abl] T2: 0.4181
+[abl] E1: 0.4219
+[abl] E2: 0.4218
+| step | description | qwk_mean | qwk_std | qwk_pooled | vs | delta | se | beyond_2se |
+|---|---|---|---|---|---|---|---|---|
+| S0 | Majority class | 0.0 | 0.0 | 0.0 |  |  |  |  |
+| S1 | Ridge (11 raw features), plain rounding | 0.2814 | 0.0203 | 0.2814 | S0 | 0.2814 | 0.0098 | yes |
+| S2 | Ridge + QWK-optimised cut-points | 0.4063 | 0.0196 | 0.4063 | S1 | 0.1249 | 0.0098 | yes |
+| O1 | LightGBM multiclass, argmax (nominal: ignores label order) | 0.3754 | 0.0174 | 0.3755 |  |  |  |  |
+| O2 | LightGBM multiclass, expected value + cut-points | 0.4208 | 0.0201 | 0.4208 | O1 | 0.0454 | 0.0061 | yes |
+| O3 | LightGBM Frank-Hall cumulative ordinal + cut-points | 0.4197 | 0.0172 | 0.4196 | O2 | -0.0011 | 0.0019 | no |
+| R1 | LightGBM regression, default capacity (31 leaves, 700 trees) + cut-points | 0.3951 | 0.0175 | 0.3952 | O3 | -0.0247 | 0.0038 | yes |
+| R2 | + heavy regularisation (7 leaves, depth 3, min_child 200, lambda 10) | 0.422 | 0.0183 | 0.422 | R1 | 0.0269 | 0.0037 | yes |
+| R3 | + Huber objective (= ensemble member lgb_huber, seed 0) | 0.4231 | 0.0194 | 0.4232 | R2 | 0.001 | 0.0011 | no |
+| F1 | R3 with alcohol only | 0.4196 | 0.0191 | 0.4196 | R3 | -0.0035 | 0.003 | no |
+| F2 | Rule list: 4-leaf decision tree on alcohol only | 0.4103 | 0.0306 | 0.4085 | R3 | -0.0127 | 0.012 | no |
+| F3 | R3 + 3 ratio features (SO2, acidity, alcohol/sugar) | 0.4203 | 0.0198 | 0.4203 | R3 | -0.0028 | 0.001 | yes |
+| F4 | R3 + 4 ratio features (v3 feature set, incl. alcohol/density) | 0.4207 | 0.0201 | 0.4207 | R3 | -0.0024 | 0.0016 | no |
+| M1 | LightGBM-Huber stumps (depth 1: purely additive, no interactions) | 0.4184 | 0.0205 | 0.4185 | R3 | -0.0046 | 0.0024 | no |
+| M2 | CA-EBM without pair terms (pure GAM) | 0.4194 | 0.0186 | 0.4195 | R3 | -0.0036 | 0.002 | no |
+| M3 | CA-EBM: + within-concept pair terms (MAIN, intrinsic) | 0.4188 | 0.0198 | 0.4189 | M2 | -0.0007 | 0.001 | no |
+| C1 | M3 with concept 'alcohol_body' knocked out (its score removed) | 0.0648 | 0.014 | 0.0659 | M3 | -0.354 | 0.0125 | yes |
+| C2 | M3 with concept 'acidity' knocked out (its score removed) | 0.4181 | 0.0189 | 0.4182 | M3 | -0.0007 | 0.001 | no |
+| C3 | M3 with concept 'preservatives' knocked out (its score removed) | 0.4166 | 0.0206 | 0.4168 | M3 | -0.0022 | 0.0013 | no |
+| C4 | M3 with concept 'sweet_salt' knocked out (its score removed) | 0.4188 | 0.02 | 0.4188 | M3 | 0.0001 | 0.0016 | no |
+| T1 | M3 with plain rounding instead of QWK cut-points | 0.321 | 0.0116 | 0.3209 | M3 | -0.0978 | 0.0071 | yes |
+| T2 | M3 with bootstrap-bagged cut-points | 0.4181 | 0.0186 | 0.4182 | M3 | -0.0007 | 0.001 | no |
+| E1 | NNLS ensemble (LGB-Huber + XGB + alcohol lookup), seed 0 | 0.4219 | 0.0185 | 0.4219 | M3 | 0.0031 | 0.0015 | yes |
+| E2 | NNLS ensemble, 3 seeds averaged | 0.4218 | 0.019 | 0.4219 | E1 | -0.0001 | 0.0012 | no |
+
+[explain] 15s
+{
+ "version": "v4",
+ "features": [
+  "fixed_acidity",
+  "volatile_acidity",
+  "citric_acid",
+  "residual_sugar",
+  "chlorides",
+  "free_sulfur_dioxide",
+  "total_sulfur_dioxide",
+  "density",
+  "ph",
+  "sulphates",
+  "alcohol"
+ ],
+ "n_features": 11,
+ "label_range": [
+  3,
+  8
+ ],
+ "final_model": "concept_ebm",
+ "decision": {
+  "rule": "submit CA-EBM unless ensemble - CA-EBM > 2 SE (paired folds, Nadeau-Bengio correction)",
+  "ensemble_minus_cebm": 0.0031,
+  "se": 0.002,
+  "final": "concept_ebm"
+ },
+ "cv": {
+  "folds": 10,
+  "seed": 42,
+  "qwk_mean": 0.4188,
+  "qwk_std": 0.0198,
+  "qwk_pooled": 0.4189
+ },
+ "concept_ebm": {
+  "qwk_mean": 0.4188,
+  "qwk_std": 0.0198,
+  "qwk_pooled": 0.4189,
+  "thresholds": [
+   3.5382,
+   5.0228,
+   5.5504,
+   6.0277,
+   6.3596
+  ],
+  "concepts": {
+   "alcohol_body": [
+    "alcohol",
+    "density"
+   ],
+   "acidity": [
+    "fixed_acidity",
+    "volatile_acidity",
+    "citric_acid",
+    "ph"
+   ],
+   "preservatives": [
+    "free_sulfur_dioxide",
+    "total_sulfur_dioxide",
+    "sulphates"
+   ],
+   "sweet_salt": [
+    "residual_sugar",
+    "chlorides"
+   ]
+  },
+  "n_terms": 22,
+  "params": {
+   "outer_bags": 8,
+   "max_rounds": 2000,
+   "learning_rate": 0.01,
+   "min_samples_leaf": 50
+  },
+  "additivity_resid": 4.440892098500626e-15
+ },
+ "ensemble": {
+  "qwk_mean": 0.4218,
+  "qwk_std": 0.019,
+  "qwk_pooled": 0.4219,
+  "n_seeds": 3,
+  "members": [
+   "lgb_huber",
+   "xgb_reg",
+   "alc_te"
+  ],
+  "weights": {
+   "lgb_huber": 0.3577,
+   "xgb_reg": 0.3006,
+   "alc_te": 0.3416
+  },
+  "thresholds": [
+   3.5451,
+   5.2276,
+   5.4958,
+   6.0074,
+   6.4121
+  ]
+ },
+ "pred_distribution": {
+  "5": 5348,
+  "6": 2508,
+  "7": 1732,
+  "8": 412
+ },
+ "eda": {
+  "adversarial_auc": 0.4974,
+  "class_counts": {
+   "3": 87,
+   "4": 459,
+   "5": 6307,
+   "6": 6059,
+   "7": 1884,
+   "8": 204
+  }
+ },
+ "explain": {
+  "ensemble_shap_additivity_resid": 3.169707307293379e-06,
+  "importance_spearman_cebm_vs_shap": 0.9364
+ },
+ "runtime_s": 260.6
+}
+ALL DONE in 261s -> /home/claude/asg3/outputs_v4

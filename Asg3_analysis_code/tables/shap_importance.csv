@@ -1,0 +1,12 @@
+,mean_abs_shap
+alcohol,0.29021
+total_sulfur_dioxide,0.02052
+sulphates,0.01577
+free_sulfur_dioxide,0.01556
+citric_acid,0.01033
+chlorides,0.01023
+fixed_acidity,0.01018
+density,0.00779
+volatile_acidity,0.00746
+ph,0.0066
+residual_sugar,0.00236

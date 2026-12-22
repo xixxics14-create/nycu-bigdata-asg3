@@ -1,0 +1,14 @@
+concept importance (out-of-fold): {'alcohol_body': 0.2826, 'acidity': 0.028, 'preservatives': 0.0374, 'sweet_salt': 0.0166} | full-data intercept 5.654 | full-data mean|c_k|: {'alcohol_body': 0.281, 'acidity': 0.027, 'preservatives': 0.035, 'sweet_salt': 0.013}
+  alcohol shape at 9.5: -0.256
+  alcohol shape at 9.95: -0.131
+  alcohol shape at 10.05: +0.025
+  alcohol shape at 10.5: +0.067
+  alcohol shape at 10.95: +0.410
+  alcohol shape at 11.05: +0.438
+  alcohol shape at 11.5: +0.495
+  alcohol shape at 11.95: +0.727
+  alcohol shape at 12.05: +0.755
+  alcohol shape at 12.5: +0.845
+  total_sulfur_dioxide shape range in the central 99%: -0.145 .. +0.047
+  free_sulfur_dioxide shape range in the central 99%: -0.063 .. +0.039
+share of true 3-4 rows whose out-of-fold score is above the 6->7 cut-point: 0.179 ; of true 7-8 rows: 0.608
